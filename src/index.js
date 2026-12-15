@@ -90,7 +90,7 @@ const MCP_CLIENTS = {
     // to round-trip it. If the user has comments, parsing will
     // fail and we fall through to print-the-snippet.
     path: "~/.config/zed/settings.json",
-    snippet: (t) => ({ context_servers: { dock: DOCK_MCP_CMD } }),
+    snippet: (t) => ({ context_servers: { dock: dockMcpEntry(t) } }),
     merge: (cur, t) => ({
       ...cur,
       context_servers: { ...(cur.context_servers || {}), dock: dockMcpEntry(t) },
